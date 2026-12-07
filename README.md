@@ -54,7 +54,7 @@
 
 ### 2. Установка Saturn Achievement Fix
 
-1. Скачайте файл `SaturnAchievementFix.dll`.
+1. Скачайте файл [SaturnAchievementFix.dll](../../releases/latest/download/SaturnAchievementFix.dll).
 2. Поместите скачанный файл в папку:
 
    `Saturn/BepInEx/plugins/`
