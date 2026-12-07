@@ -1,6 +1,6 @@
 # Saturn Achievement Fix
 [![Release](https://img.shields.io/badge/release-v1.0.0-brightgreen)](../../releases/latest)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE.txt)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x86-0078D4)
 ![BepInEx](https://img.shields.io/badge/BepInEx-6.0.0--be.793-purple)
 ![Runtime](https://img.shields.io/badge/runtime-IL2CPP-orange)
@@ -115,7 +115,7 @@
 
 ## Лицензия
 
-Исходный код патча распространяется под лицензией [MIT](LICENSE).
+Исходный код патча распространяется под лицензией [MIT](LICENSE.txt).
 
 ## Отказ от ответственности
 
