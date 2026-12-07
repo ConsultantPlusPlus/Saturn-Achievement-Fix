@@ -1,0 +1,87 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <Version>1.0.0</Version>
+    <AssemblyName>SaturnAchievementFix</AssemblyName>
+    <RootNamespace>SaturnAchievementFix</RootNamespace>
+
+    <BepInExDir>$(GameDir)\BepInEx</BepInExDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BepInEx -->
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInExDir)\core\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(BepInExDir)\core\BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Harmony -->
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExDir)\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- IL2CPP -->
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(BepInExDir)\core\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(BepInExDir)\interop\Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Game assemblies -->
+    <Reference Include="Core">
+      <HintPath>$(BepInExDir)\interop\Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="DialogueSystem">
+      <HintPath>$(BepInExDir)\interop\DialogueSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(BepInExDir)\interop\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateGameDirectory"
+          BeforeTargets="ResolveReferences">
+
+    <Error Condition="'$(GameDir)' == ''"
+           Text="GameDir is not set. Create Directory.Build.props with the path to Saturn." />
+
+    <Error Condition="!Exists('$(BepInExDir)\interop\Core.dll')"
+           Text="Game assemblies not found. Install BepInEx and run Saturn once." />
+
+  </Target>
+
+  <Target Name="DeployPlugin"
+          AfterTargets="Build"
+          Condition="'$(DeployToGame)' == 'true'">
+
+    <MakeDir
+      Directories="$(BepInExDir)\plugins\SaturnAchievementFix" />
+
+    <Copy
+      SourceFiles="$(TargetPath)"
+      DestinationFolder="$(BepInExDir)\plugins\SaturnAchievementFix" />
+
+  </Target>
+
+</Project>
